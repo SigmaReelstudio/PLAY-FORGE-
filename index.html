@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYFORGE — Your world. Your rules.</title>
+<meta name="description" content="PLAYFORGE is a browser-based gaming platform where anyone can discover worlds to play in, or forge their own.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M8 17l4-10 4 10' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 17l4-10 4 10" stroke="white" stroke-width="1.7"/></svg></span>
+      PLAY<span class="logo-forge">FORGE</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="discover.html" class="nav-link" data-page="discover.html">Discover</a>
+      <a href="create.html" class="nav-link" data-page="create.html">Create</a>
+      <a href="#" class="nav-link" data-coming-soon="Marketplace">Marketplace <span class="tag-soon">Soon</span></a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="nav-search-wrap" id="nav-search-wrap">
+        <input type="text" id="nav-search-input" placeholder="Search games..." aria-label="Search games">
+      </div>
+      <button class="btn-icon" id="nav-search-toggle" aria-label="Toggle search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="login.html?mode=signup" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <a href="discover.html" class="nav-link">Discover</a>
+    <a href="create.html" class="nav-link">Create</a>
+    <a href="#" class="nav-link" data-coming-soon="Marketplace">Marketplace <span class="tag-soon">Soon</span></a>
+  </nav>
+  <div class="nav-auth">
+    <a href="login.html" class="btn btn-secondary btn-block">Login</a>
+    <a href="login.html?mode=signup" class="btn btn-primary btn-block">Sign Up</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="chip"><span class="chip-dot" style="background:var(--ember-hot)"></span>124,382 playing right now</span>
+        <h1 class="hero-title">YOUR WORLD.<br>YOUR RULES.</h1>
+        <p class="hero-sub">Discover incredible experiences built by a community of creators, or forge your own universe from scratch.</p>
+        <div class="hero-cta-row">
+          <a href="discover.html" class="btn btn-primary">Explore Games</a>
+          <a href="create.html" class="btn btn-secondary">Start Creating</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>2,400+</strong><span>Experiences</span></div>
+          <div class="hero-stat"><strong>180k</strong><span>Creators</span></div>
+          <div class="hero-stat"><strong>9.2M</strong><span>Monthly players</span></div>
+        </div>
+      </div>
+
+      <div class="world-stack" id="world-stack" aria-hidden="true">
+        <div class="world-card world-card-1 thumb-drift">
+          <div class="world-glyph">${neon}</div>
+          <h4>Neon Drift</h4>
+          <span>18.4k playing</span>
+        </div>
+        <div class="world-card world-card-2 thumb-arena">
+          <div class="world-glyph">${arena}</div>
+          <h4>Arena Clash</h4>
+          <span>20.9k playing</span>
+        </div>
+        <div class="world-card world-card-3 thumb-islands">
+          <div class="world-glyph">${islands}</div>
+          <h4>Sky Islands</h4>
+          <span>13.0k playing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="category-row" id="home-category-row"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Trending now</h2>
+          <p>What everyone's jumping into this week.</p>
+        </div>
+        <a href="discover.html?category=All" class="section-link">See all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="game-grid" id="trending-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Popular categories</h2>
+          <p>Find the kind of world you're in the mood for.</p>
+        </div>
+      </div>
+      <div class="cat-tile-grid" id="cat-tile-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Recently added</h2>
+          <p>Fresh worlds, just published by creators.</p>
+        </div>
+        <a href="discover.html" class="section-link">Browse all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="game-grid" id="recent-added-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="promo-band">
+        <div>
+          <h2>Build your universe.</h2>
+          <p>PLAYFORGE gives creators the tools to design, publish and grow their own games — no studio required.</p>
+          <a href="create.html" class="btn btn-primary">Start Creating Free</a>
+        </div>
+        <div class="promo-stats">
+          <div class="promo-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>
+            <div><strong>0% revenue cut</strong><span>in this early phase</span></div>
+          </div>
+          <div class="promo-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+            <div><strong>Ready-made templates</strong><span>Platformer and Runner to start fast</span></div>
+          </div>
+          <div class="promo-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V10M6 20v-6M18 20v-10"/></svg>
+            <div><strong>Grows with you</strong><span>Visual editor and publishing arrive next</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 17l4-10 4 10" stroke="white" stroke-width="1.7"/></svg></span>
+          PLAY<span class="logo-forge">FORGE</span>
+        </a>
+        <p>A browser-based platform for discovering and creating games. Built to run entirely in your browser — no install required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="create.html">Create</a></li>
+          <li><button data-coming-soon="Marketplace">Marketplace</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="login.html">Log in</a></li>
+          <li><a href="login.html?mode=signup">Sign up</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><button data-coming-soon="This page">About</button></li>
+          <li><button data-coming-soon="This page">Careers</button></li>
+          <li><button data-coming-soon="This page">Privacy & Terms</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PLAYFORGE. A demo gaming platform.</span>
+      <div class="social-row">
+        <button class="btn-icon" data-coming-soon="Social links" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  document.getElementById("world-stack").innerHTML =
+    document.getElementById("world-stack").innerHTML
+      .replace("${neon}", pfIconSvg("drift"))
+      .replace("${arena}", pfIconSvg("arena"))
+      .replace("${islands}", pfIconSvg("islands"));
+
+  pfSpawnEmbers(document.getElementById("hero"), 10);
+
+  document.getElementById("home-category-row").innerHTML = PF_CATEGORIES.map(function (c) {
+    var href = c.name === "All" ? "discover.html" : "discover.html?category=" + encodeURIComponent(c.name);
+    return '<a href="' + href + '" class="category-pill">' + pfIconSvg(c.icon) + '<span>' + c.name + '</span></a>';
+  }).join("");
+
+  var trending = PF_GAMES.filter(function (g) { return g.tag === "Trending"; }).concat(
+    PF_GAMES.filter(function (g) { return g.tag !== "Trending"; })
+  ).slice(0, 6);
+  pfRenderGrid(document.getElementById("trending-grid"), trending);
+
+  var recentAdded = PF_GAMES.slice().reverse().slice(0, 6);
+  pfRenderGrid(document.getElementById("recent-added-grid"), recentAdded);
+
+  var catMeta = {
+    Racing: { bg: "linear-gradient(135deg,#8B5CF6,#3B82F6)", icon: "speed" },
+    Adventure: { bg: "linear-gradient(135deg,#1FA2D9,#37E59A)", icon: "islands" },
+    Horror: { bg: "linear-gradient(180deg,#16181E,#000)", icon: "shadow" },
+    Survival: { bg: "linear-gradient(135deg,#2C8C4E,#0E4A2A)", icon: "blocks" },
+    Mystery: { bg: "linear-gradient(160deg,#241B3A,#0D0B16)", icon: "mystery" },
+    Action: { bg: "linear-gradient(140deg,#3A2110,#171008)", icon: "arena" }
+  };
+  document.getElementById("cat-tile-grid").innerHTML = Object.keys(catMeta).map(function (name) {
+    var m = catMeta[name];
+    var count = PF_GAMES.filter(function (g) { return g.category === name; }).length;
+    return (
+      '<a class="cat-tile" style="background:' + m.bg + '" href="discover.html?category=' + encodeURIComponent(name) + '">' +
+        pfIconSvg(m.icon) +
+        '<h3>' + name + '</h3><span>' + count + ' games</span>' +
+      '</a>'
+    );
+  }).join("");
+})();
+</script>
+</body>
+</html>

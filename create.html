@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create — PLAYFORGE</title>
+<meta name="description" content="Start a new game project on PLAYFORGE from a template, and manage your in-progress projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M8 17l4-10 4 10' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 17l4-10 4 10" stroke="white" stroke-width="1.7"/></svg></span>
+      PLAY<span class="logo-forge">FORGE</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="discover.html" class="nav-link" data-page="discover.html">Discover</a>
+      <a href="create.html" class="nav-link" data-page="create.html">Create</a>
+      <a href="#" class="nav-link" data-coming-soon="Marketplace">Marketplace <span class="tag-soon">Soon</span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="nav-search-wrap" id="nav-search-wrap">
+        <input type="text" id="nav-search-input" placeholder="Search games..." aria-label="Search games">
+      </div>
+      <button class="btn-icon" id="nav-search-toggle" aria-label="Toggle search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="login.html?mode=signup" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <a href="discover.html" class="nav-link">Discover</a>
+    <a href="create.html" class="nav-link">Create</a>
+    <a href="#" class="nav-link" data-coming-soon="Marketplace">Marketplace <span class="tag-soon">Soon</span></a>
+  </nav>
+  <div class="nav-auth">
+    <a href="login.html" class="btn btn-secondary btn-block">Login</a>
+    <a href="login.html?mode=signup" class="btn btn-primary btn-block">Sign Up</a>
+  </div>
+</div>
+
+<main id="main">
+  <div class="container">
+    <div class="dash-shell">
+      <aside class="dash-side">
+        <div class="dash-side-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </div>
+        <div class="dash-side-item" id="side-templates-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          Templates
+        </div>
+        <div class="dash-side-item" id="side-projects-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/></svg>
+          My Projects
+        </div>
+        <div class="dash-side-divider"></div>
+        <div class="dash-side-item" id="side-editor-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l4-1 10-10-3-3L5 16l-1 4z"/></svg>
+          Visual Editor
+          <span class="chip" style="margin-left:auto">Soon</span>
+        </div>
+        <div class="dash-side-item" id="side-ai-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg>
+          AI Generator
+          <span class="chip" style="margin-left:auto">Soon</span>
+        </div>
+      </aside>
+
+      <div>
+        <div class="dash-head">
+          <div>
+            <h1>Creator dashboard</h1>
+            <p>Start a new project from a template, or jump back into one you've already begun.</p>
+          </div>
+          <a href="discover.html" class="btn btn-secondary">Browse games for inspiration</a>
+        </div>
+
+        <div class="new-project-panel">
+          <h2>Create new game</h2>
+          <form id="new-project-form" novalidate>
+            <div class="form-row">
+              <label for="project-title">Game title</label>
+              <input type="text" id="project-title" placeholder="e.g. Crystal Cavern Run" maxlength="40" autocomplete="off">
+              <div class="form-error" id="title-error"></div>
+            </div>
+            <div class="form-row">
+              <label for="project-template">Template</label>
+              <select id="project-template">
+                <option value="">Choose a template below, or select here</option>
+                <option value="platformer">2D Platformer</option>
+                <option value="runner">Endless Runner</option>
+                <option value="blank">Blank Project</option>
+              </select>
+              <div class="form-hint">You can pick a template card below instead — it fills this in automatically.</div>
+            </div>
+            <div class="template-grid" id="template-grid"></div>
+            <button type="submit" class="btn btn-primary">Create Project</button>
+          </form>
+        </div>
+
+        <div id="projects-section">
+          <div class="section-head">
+            <div>
+              <h2>My Projects</h2>
+              <p>Saved locally in this browser.</p>
+            </div>
+          </div>
+          <div class="dash-empty hidden" id="projects-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+            <h3>No projects yet</h3>
+            <p>Create your first game above to see it appear here.</p>
+          </div>
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 PLAYFORGE. A demo gaming platform.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/create.js"></script>
+<script>
+(function () {
+  document.getElementById("side-templates-link").addEventListener("click", function () {
+    document.getElementById("template-grid").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.getElementById("side-projects-link").addEventListener("click", function () {
+    document.getElementById("projects-section").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("side-editor-link").addEventListener("click", function () { pfComingSoon("The visual editor"); });
+  document.getElementById("side-ai-link").addEventListener("click", function () { pfComingSoon("The AI generator"); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — PLAYFORGE</title>
+<meta name="description" content="Demo login and sign-up interface for PLAYFORGE. No real accounts or passwords are stored.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M8 17l4-10 4 10' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 17l4-10 4 10" stroke="white" stroke-width="1.7"/></svg></span>
+      PLAY<span class="logo-forge">FORGE</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="discover.html" class="nav-link" data-page="discover.html">Discover</a>
+      <a href="create.html" class="nav-link" data-page="create.html">Create</a>
+      <a href="#" class="nav-link" data-coming-soon="Marketplace">Marketplace <span class="tag-soon">Soon</span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="nav-search-wrap" id="nav-search-wrap">
+        <input type="text" id="nav-search-input" placeholder="Search games..." aria-label="Search games">
+      </div>
+      <button class="btn-icon" id="nav-search-toggle" aria-label="Toggle search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+      </button>
+      <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <a href="discover.html" class="nav-link">Discover</a>
+    <a href="create.html" class="nav-link">Create</a>
+    <a href="#" class="nav-link" data-coming-soon="Marketplace">Marketplace <span class="tag-soon">Soon</span></a>
+  </nav>
+</div>
+
+<main id="main">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 17l4-10 4 10" stroke="white" stroke-width="1.7"/></svg></span>
+        <span class="logo" style="font-size:1.1rem">PLAY<span class="logo-forge">FORGE</span></span>
+      </div>
+
+      <div class="demo-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01" stroke-linecap="round"/></svg>
+        <span><strong>This is a demo.</strong> No real accounts are created, passwords aren't collected, and nothing is stored on a server — everything here stays in your browser.</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab" id="tab-login">Log in</button>
+        <button class="auth-tab" id="tab-signup">Sign up</button>
+      </div>
+
+      <div id="auth-forms">
+        <div id="login-form-wrap">
+          <h1 class="auth-title">Welcome back</h1>
+          <p class="auth-subtitle">Log in to pick up where you left off.</p>
+          <form id="login-form" novalidate>
+            <div class="form-row">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-row">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Log In (Demo)</button>
+          </form>
+        </div>
+
+        <div id="signup-form-wrap" class="hidden">
+          <h1 class="auth-title">Create your account</h1>
+          <p class="auth-subtitle">Join PLAYFORGE and start exploring or creating.</p>
+          <form id="signup-form" novalidate>
+            <div class="form-row">
+              <label for="signup-name">Display name</label>
+              <input type="text" id="signup-name" placeholder="PixelRunner42" required>
+            </div>
+            <div class="form-row">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-row">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" placeholder="••••••••" required>
+              <div class="pw-strength"><div class="pw-strength-bar" id="pw-strength-bar"></div></div>
+              <div class="form-hint" id="pw-strength-label">Use 8+ characters for a stronger password.</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign Up (Demo)</button>
+          </form>
+        </div>
+
+        <div id="success-wrap" class="success-panel hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          <h2 id="success-title">You're in</h2>
+          <p id="success-text">This demo session isn't saved anywhere — refreshing the page will sign you out.</p>
+          <a href="discover.html" class="btn btn-primary btn-block">Go to Discover</a>
+        </div>
+      </div>
+
+      <div class="auth-divider">or continue with</div>
+      <div class="auth-social">
+        <button class="btn btn-secondary" id="social-google">Google</button>
+        <button class="btn btn-secondary" id="social-discord">Discord</button>
+      </div>
+
+      <p class="auth-footnote" id="auth-footnote">
+        New to PLAYFORGE? <button id="footnote-switch">Create an account</button>
+      </p>
+    </div>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  var tabLogin = document.getElementById("tab-login");
+  var tabSignup = document.getElementById("tab-signup");
+  var loginWrap = document.getElementById("login-form-wrap");
+  var signupWrap = document.getElementById("signup-form-wrap");
+  var successWrap = document.getElementById("success-wrap");
+  var footnote = document.getElementById("auth-footnote");
+
+  function showLogin() {
+    tabLogin.classList.add("active");
+    tabSignup.classList.remove("active");
+    loginWrap.classList.remove("hidden");
+    signupWrap.classList.add("hidden");
+    successWrap.classList.add("hidden");
+    footnote.classList.remove("hidden");
+    footnote.innerHTML = 'New to PLAYFORGE? <button id="footnote-switch">Create an account</button>';
+    document.getElementById("footnote-switch").addEventListener("click", showSignup);
+  }
+
+  function showSignup() {
+    tabSignup.classList.add("active");
+    tabLogin.classList.remove("active");
+    signupWrap.classList.remove("hidden");
+    loginWrap.classList.add("hidden");
+    successWrap.classList.add("hidden");
+    footnote.classList.remove("hidden");
+    footnote.innerHTML = 'Already have an account? <button id="footnote-switch">Log in</button>';
+    document.getElementById("footnote-switch").addEventListener("click", showLogin);
+  }
+
+  tabLogin.addEventListener("click", showLogin);
+  tabSignup.addEventListener("click", showSignup);
+
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("mode") === "signup") { showSignup(); } else { showLogin(); }
+
+  function revealSuccess(title, text) {
+    loginWrap.classList.add("hidden");
+    signupWrap.classList.add("hidden");
+    document.querySelector(".auth-tabs").classList.add("hidden");
+    document.querySelector(".demo-banner").classList.add("hidden");
+    footnote.classList.add("hidden");
+    document.querySelector(".auth-divider").classList.add("hidden");
+    document.querySelector(".auth-social").classList.add("hidden");
+    successWrap.classList.remove("hidden");
+    document.getElementById("success-title").textContent = title;
+    document.getElementById("success-text").textContent = text;
+  }
+
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    revealSuccess("Welcome back", "You're logged in for this demo session only — nothing was verified against a real account.");
+  });
+
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("signup-name").value.trim() || "Player";
+    revealSuccess("Welcome, " + name, "Your demo account exists only in this browser tab — nothing was sent to a server.");
+  });
+
+  var pwInput = document.getElementById("signup-password");
+  var pwBar = document.getElementById("pw-strength-bar");
+  var pwLabel = document.getElementById("pw-strength-label");
+  pwInput.addEventListener("input", function () {
+    var v = pwInput.value;
+    var score = 0;
+    if (v.length >= 6) score++;
+    if (v.length >= 10) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^a-zA-Z0-9]/.test(v)) score++;
+    var pct = (score / 4) * 100;
+    var colors = ["#8B5CF6", "#8B5CF6", "#3B82F6", "#60A5FA", "#60A5FA"];
+    var labels = ["Use 8+ characters for a stronger password.", "Weak password", "Okay password", "Good password", "Strong password"];
+    pwBar.style.width = pct + "%";
+    pwBar.style.background = colors[score];
+    pwLabel.textContent = v ? labels[score] : labels[0];
+  });
+
+  document.getElementById("social-google").addEventListener("click", function () { pfComingSoon("Google sign-in"); });
+  document.getElementById("social-discord").addEventListener("click", function () { pfComingSoon("Discord sign-in"); });
+})();
+</script>
+</body>
+</html>
